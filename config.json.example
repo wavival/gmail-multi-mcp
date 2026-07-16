@@ -1,0 +1,15 @@
+{
+  "accounts": [
+    { "email": "your-personal@gmail.com", "name": "personal", "tokenFile": "personal.json" },
+    { "email": "your-work@example.com", "name": "work", "tokenFile": "work.json" },
+    { "email": "your-other@example.com", "name": "other", "tokenFile": "other.json" }
+  ],
+  "rateLimiting": {
+    "maxRequestsPerSecond": 5,
+    "batchSize": 10
+  },
+  "autoArchive": {
+    "enabled": true,
+    "daysInInbox": 7
+  }
+}
