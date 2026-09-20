@@ -102,3 +102,19 @@ Nunca los versiones.
 - Nada de logs por `stdout` en el camino del servidor.
 - Añadir una herramienta es añadir una entrada a `TOOLS`, no tocar `index.ts`.
 - Los cambios de configuración se reflejan en `config.json.example` y `.env.example`.
+
+## Git workflow
+
+This repo has no `dev` or `stg` branch: `main` is the only long-lived branch and
+every change reaches it through a PR. Claude may commit, push and open pull
+requests here, but only through this flow, with one branch and one PR per task:
+
+1. `git fetch`, then create the task branch from an up-to-date `main`, named
+   `<type>/<short-kebab-description>` (types: `feature`, `fix`, `chore`,
+   `refactor`, `docs`, `test`, `security`).
+2. Commit with a Conventional Commits message in English,
+   `<type>(<scope>): <imperative summary>`, always with a scope. Run the build
+   first (`npm run build`); never commit red.
+3. Push only the task branch and open the PR with base `main`.
+4. Never push to or merge into `main`, and never merge a PR unless the user
+   says so explicitly.
