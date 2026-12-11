@@ -18,17 +18,10 @@ leer la personal y la de trabajo en la misma sesión sin reautenticar.
 | `npm run setup` | Flujo OAuth de todas las cuentas de `config.json` |
 | `npm run setup -- personal` | Flujo OAuth de una sola cuenta, por nombre |
 
-No hay suite de tests ni linter. `npm run build` (`tsc` en modo `strict`) es la
-única verificación automática que existe: córrela antes de dar por buena una tarea.
-
-**El build está roto ahora mismo.** `tsc` falla en `src/index.ts:10` con
-`TS2589: Type instantiation is excessively deep` y un `TS2769` sobre
-`server.tool()`. Causa: los rangos `^` resolvieron `@modelcontextprotocol/sdk` a
-1.29.0 (declarado `^1.12.0`), cuya firma `ZodRawShapeCompat` no acepta los
-`ZodDefault` que produce zod 3.25.76 (declarado `^3.23.8`). El typecheck además
-tarda minutos por la recursión de tipos. Arreglarlo pasa por fijar las dos
-versiones a un par compatible, no por castear en `index.ts`, donde ya hay un
-`as any` tapando parte del problema.
+Run `npm test` to build the server with strict TypeScript and verify that an
+MCP client can read its tool schemas. The smoke test uses local fixtures and
+requires no Gmail credentials. Keep the MCP SDK and Zod versions pinned so
+the build and schema test validate the same dependency pair.
 
 ## Arquitectura
 
