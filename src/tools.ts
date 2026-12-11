@@ -1,4 +1,4 @@
-import { z, ZodRawShape } from "zod";
+import { z, type ZodRawShape } from "zod";
 import { gmailClientManager } from "./gmail-client";
 import { CONFIG } from "./config";
 
@@ -11,7 +11,7 @@ interface ToolDefinition<Shape extends ZodRawShape> {
   name: string;
   description: string;
   inputSchema: Shape;
-  handler: (args: z.objectOutputType<Shape, z.ZodTypeAny>) => Promise<ToolResult>;
+  handler: (args: z.output<z.ZodObject<Shape>>) => Promise<ToolResult>;
 }
 
 function ok(data: unknown): ToolResult {
